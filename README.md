@@ -1,103 +1,119 @@
-# Intelligent API Orchestrator
+# 🤖 Intelligent API Orchestrator (IAO)
 
-## Overview
-This project is an AI-driven system that dynamically orchestrates multiple APIs based on natural language requests. It converts user prompts into automated workflows, executes them, and visualizes the process.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![React 18+](https://img.shields.io/badge/react-18+-61dafb.svg)](https://reactjs.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
 
-## Features
-- **Self-Learning Workflow Memory**: Stores and reuses successful workflows.
-- **Explainable AI Reasoning**: Displays why each API was selected.
-- **Autonomous API Discovery**: Parses OpenAPI specs to identify available endpoints.
+An advanced, AI-driven orchestration engine that transforms natural language requests into complex, multi-step API workflows. Utilizing **CrewAI** for multi-agent collaboration and **LangGraph** for resilient state management, IAO dynamically discovers, plans, and executes integrations across diverse platforms.
 
-## Architecture
-1. **Backend**: FastAPI
-   - Agents: Intent detection, workflow planning, API discovery.
-   - Engine: Workflow execution.
-   - Integrations: Weather, routing, logistics, Jira, and Slack APIs.
-   - Memory: PostgreSQL for workflow storage.
+---
 
-2. **Frontend**: React + Tailwind CSS
-   - Dashboard for workflow visualization.
-   - Execution logs and reasoning panel.
+## 🚀 Tech Stack & Core Libraries
 
-3. **Database**: PostgreSQL
-   - Stores workflows, prompts, and logs.
+### **Backend (Intelligence Layer)**
+*   **Framework:** [FastAPI](https://fastapi.tiangolo.com/) (High-performance Python API)
+*   **Orchestration:** [LangGraph](https://github.com/langchain-ai/langgraph) (Cyclic stateful graphs for agentic workflows)
+*   **Multi-Agent System:** [CrewAI](https://www.crewai.com/) (Collaborative agent roles)
+*   **LLM Integration:** [LangChain](https://www.langchain.com/) & [Groq](https://groq.com/)
+*   **Database:** PostgreSQL (via SQLAlchemy) for workflow memory and historical logs.
+*   **Environment:** Python 3.10+, Pydantic v2.
 
-4. **Docker**: Containerized services for backend, frontend, and database.
+### **Frontend (Visualization Layer)**
+*   **Framework:** [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+*   **Build Tool:** [Vite](https://vitejs.dev/)
+*   **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+*   **Graph Visualization:** [@xyflow/react](https://reactflow.dev/) (Dynamic workflow rendering)
+*   **Animations:** [Framer Motion](https://www.framer.com/motion/)
+*   **Icons:** Lucide React
 
-## Setup
-### Prerequisites
-- Docker and Docker Compose
-- Node.js and npm
+---
+
+## 🧠 Models & AI Architecture
+
+The system employs a multi-agent approach to handle the cognitive load of API orchestration:
+
+| Agent | Responsibility | Powered By |
+| :--- | :--- | :--- |
+| **Intent Agent** | Analyzes natural language to extract core objectives and constraints. | `llama3-70b-8192` (via Groq) |
+| **Discovery Agent** | Traverses local API registries and OpenAPI specs to find matching endpoints. | RAG-enhanced reasoning |
+| **Planner Agent** | Constructs a logical sequence of execution (DAG) with dependency mapping. | CrewAI Sequential/Hierarchical |
+| **Executor** | Handles real-time API calls, error handling, and state updates. | LangGraph Nodes |
+
+---
+
+## 🔌 Integrated Services (APIs)
+
+IAO comes pre-configured with support for several critical service categories:
+
+*   **Communication:** [Slack API](https://api.slack.com/) (Post-execution alerts and incident reporting)
+*   **Project Management:** [Jira API](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/) (Ticket creation/updates)
+*   **Logistics:** [Shippo API](https://goshippo.com/docs/) (Carrier tracking and label updates)
+*   **Mapping:** [OpenRouteService](https://openrouteservice.org/) (Dynamic routing and geocoding)
+*   **Weather:** [OpenWeatherMap](https://openweathermap.org/api) (Real-time conditions for trigger-based workflows)
+
+---
+
+## 🛠 Features
+
+*   **Self-Learning Workflow Memory:** Successfully executed plans are stored in the vector-like database to accelerate future similar requests.
+*   **Explainable AI (XAI):** A dedicated **Reasoning Panel** shows the exact decision-making process for every API selection.
+*   **Live Graph Rendering:** Visualize your generated workflow in real-time as it traverses through different states.
+*   **Autonomous Discovery:** Point the system at a new `.yaml` spec, and it automatically learns how to use that API.
+
+---
+
+## 🔧 Installation & Setup
+
+### **Prerequisites**
+- Docker & Docker Compose
+- Node.js 18+
 - Python 3.10+
+- API Keys for: Groq, OpenWeather, OpenRouteService, Shippo, Jira, and Slack.
 
-### Environment Variables
-Create `.env` files in the `backend` and `frontend` directories.
-
-#### Backend `.env`:
-```
-DATABASE_URL=postgresql://user:password@db/db
-GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=llama3-70b-8192
-OPENWEATHER_API_KEY=your_openweather_api_key
-OPENROUTESERVICE_API_KEY=your_openrouteservice_api_key
-SHIPPO_API_KEY=your_shippo_api_key
-JIRA_BASE_URL=https://your-domain.atlassian.net
-JIRA_EMAIL=your_jira_email
-JIRA_API_TOKEN=your_jira_api_token
-JIRA_PROJECT_KEY=OPS
-SLACK_BOT_TOKEN=your_slack_bot_token
-SLACK_DEFAULT_CHANNEL=#ops-alerts
+### **1. Clone & Configure**
+```bash
+git clone https://github.com/Subhashini-Jv/Agentic-API-orchestrator.git
+cd Agentic-API-orchestrator
 ```
 
-#### Frontend `.env`:
+### **2. Environment Variables**
+Configure `.env` files in both `backend/` and `frontend/` folders. Reference the `.env.example` in each directory.
+
+### **3. Native Execution (Local)**
+**Backend:**
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate  # Or .venv\Scripts\Activate.ps1 for Windows
+pip install -r requirements.txt -r requirements_agents.txt
+uvicorn main:app --reload
 ```
-VITE_API_URL=http://localhost:8000
+
+**Frontend:**
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
-## Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-repo/intelligent-api-orchestrator.git
-   cd intelligent-api-orchestrator
-   ```
+### **4. Docker Deployment**
+```bash
+docker-compose up --build
+```
 
-2. Start the services:
-   ```bash
-   docker-compose up --build
-   ```
+---
 
-## Run Backend Locally (Without Docker)
-1. Create and activate a virtual environment:
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
+## 📊 Deployment & Usage
 
-2. Install backend dependencies:
-   ```powershell
-   pip install -r backend/requirements.txt
-   ```
+1.  **Dashboard:** Access the UI at `http://localhost:5173`.
+2.  **Submit Prompt:** e.g., *"If it rains in New York, notify the Slack #ops channel and create a Jira ticket to check the warehouse roof."*
+3.  **Monitor:** Watch the **Execution Log** and **Workflow Graph** interactively.
 
-3. Start FastAPI from the repository root:
-   ```powershell
-   uvicorn app.main:app --reload
-   ```
+---
 
-4. Open API docs:
-   - http://127.0.0.1:8000/docs
-
-3. Access the application:
-   - Frontend: [http://localhost:5173](http://localhost:5173)
-   - Backend: [http://localhost:8000/docs](http://localhost:8000/docs)
-
-## Usage
-1. Enter a natural language request in the dashboard.
-2. View the dynamically generated workflow.
-3. Monitor execution logs and reasoning.
-
-## Example
-### Prompt:
-"Reroute shipment if heavy rain detected."
+## 📄 License
+Distributed under the MIT License. See `LICENSE` for more information.
 
 ### Workflow:
 1. Call Weather API to detect rain.
