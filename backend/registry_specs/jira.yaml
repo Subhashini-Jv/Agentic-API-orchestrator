@@ -1,0 +1,24 @@
+openapi: 3.0.3
+info:
+  title: Jira API
+  version: 1.0.0
+x-service-name: jira
+paths:
+  /rest/api/3/search/jql:
+    get:
+      operationId: fetch_project_updates
+      tags: [jira]
+      summary: Fetch project issues from Jira using JQL.
+      parameters:
+        - name: jql
+          in: query
+          schema:
+            type: string
+        - name: maxResults
+          in: query
+          schema:
+            type: integer
+        - name: fields
+          in: query
+          schema:
+            type: string

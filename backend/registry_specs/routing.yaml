@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: Routing API
+  version: 1.0.0
+x-service-name: routing
+paths:
+  /directions/driving-car:
+    post:
+      operationId: compute_alternative_route
+      tags: [routing]
+      summary: Compute a route between origin and destination coordinates.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object

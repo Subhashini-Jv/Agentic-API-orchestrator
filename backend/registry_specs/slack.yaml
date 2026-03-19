@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: Slack API
+  version: 1.0.0
+x-service-name: slack
+paths:
+  /api/chat.postMessage:
+    post:
+      operationId: send_message
+      tags: [slack]
+      summary: Send a message to a Slack channel.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object

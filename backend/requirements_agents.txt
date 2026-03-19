@@ -1,0 +1,10 @@
+# Optional AI/agent framework dependencies.
+# Install only if you explicitly enable advanced LangGraph/CrewAI paths.
+# These packages change quickly and may have tighter Python version constraints.
+langchain>=0.3,<1.0
+langchain-openai>=0.1.8
+langchain-groq>=0.1.5
+langgraph>=0.1.7
+crewai>=1.10.1
+crewai-tools>=1.10.1
+openai>=1.40.0

@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: Logistics API
+  version: 1.0.0
+x-service-name: logistics
+paths:
+  /shipments/{shipment_id}:
+    get:
+      operationId: get_shipment
+      tags: [logistics]
+      summary: Retrieve shipment state from the logistics provider.
+      parameters:
+        - name: shipment_id
+          in: path
+          required: true
+          schema:
+            type: string
+  /shipments/{shipment_id}/route:
+    post:
+      operationId: update_shipment_route
+      tags: [logistics]
+      summary: Update shipment route metadata in the logistics provider.
+      parameters:
+        - name: shipment_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
