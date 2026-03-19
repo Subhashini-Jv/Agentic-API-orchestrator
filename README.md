@@ -1,4 +1,4 @@
-# 🤖 Intelligent API Orchestrator (IAO)
+# Intelligent API Orchestrator (IAO)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
@@ -9,7 +9,7 @@ An advanced, AI-driven orchestration engine that transforms natural language req
 
 ---
 
-## 🚀 Tech Stack & Core Libraries
+## Tech Stack & Core Libraries
 
 ### **Backend (Intelligence Layer)**
 *   **Framework:** [FastAPI](https://fastapi.tiangolo.com/) (High-performance Python API)
@@ -29,7 +29,7 @@ An advanced, AI-driven orchestration engine that transforms natural language req
 
 ---
 
-## 🧠 Models & AI Architecture
+## Models & AI Architecture
 
 The system employs a multi-agent approach to handle the cognitive load of API orchestration:
 
@@ -42,7 +42,7 @@ The system employs a multi-agent approach to handle the cognitive load of API or
 
 ---
 
-## 🔌 Integrated Services (APIs)
+## Integrated Services (APIs)
 
 IAO comes pre-configured with support for several critical service categories:
 
@@ -54,7 +54,7 @@ IAO comes pre-configured with support for several critical service categories:
 
 ---
 
-## 🛠 Features
+## Features
 
 *   **Self-Learning Workflow Memory:** Successfully executed plans are stored in the vector-like database to accelerate future similar requests.
 *   **Explainable AI (XAI):** A dedicated **Reasoning Panel** shows the exact decision-making process for every API selection.
@@ -63,7 +63,7 @@ IAO comes pre-configured with support for several critical service categories:
 
 ---
 
-## 🔧 Installation & Setup
+## Installation & Setup
 
 ### **Prerequisites**
 - Docker & Docker Compose
@@ -104,7 +104,7 @@ docker-compose up --build
 
 ---
 
-## 📊 Deployment & Usage
+## Deployment & Usage
 
 1.  **Dashboard:** Access the UI at `http://localhost:5173`.
 2.  **Submit Prompt:** e.g., *"If it rains in New York, notify the Slack #ops channel and create a Jira ticket to check the warehouse roof."*
@@ -112,7 +112,7 @@ docker-compose up --build
 
 ---
 
-## 📄 License
+## License
 Distributed under the MIT License. See `LICENSE` for more information.
 
 ### Workflow:
